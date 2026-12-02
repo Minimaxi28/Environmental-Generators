@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "environmentalgenerators:block/environmental_generator_t4_inactive"
+    },
+    "active=true": {
+      "model": "environmentalgenerators:block/environmental_generator_t4_active"
+    }
+  }
+}

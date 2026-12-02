@@ -1,0 +1,10 @@
+{
+  "parent": "environmentalgenerators:block/environmental_generator_base",
+  "textures": {
+    "casing_side": "environmentalgenerators:block/generator_casing_side",
+    "casing_top": "environmentalgenerators:block/generator_casing_top",
+    "casing_bottom": "environmentalgenerators:block/generator_casing_bottom",
+    "material": "minecraft:block/netherite_block",
+    "lamp": "environmentalgenerators:block/generator_lamp_on"
+  }
+}

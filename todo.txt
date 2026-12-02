@@ -1,0 +1,11 @@
+JEI integration
+KubeJS integration
+
+more configs
+
+more possible recipes ?
+
+finish the GUI
+
+better particles when eating blocks
+rays ?
