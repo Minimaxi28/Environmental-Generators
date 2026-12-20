@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "base": {
+    "item": "environmentalgenerators:environmental_generator_t3"
+  },
+  "result": {
+    "count": 1,
+    "id": "environmentalgenerators:environmental_generator_t4"
+  },
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  }
+}

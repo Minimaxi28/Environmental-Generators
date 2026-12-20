@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "SGS",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "environmentalgenerators:environmental_generator_t1"
+  }
+}

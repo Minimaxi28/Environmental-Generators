@@ -9,3 +9,5 @@ finish the GUI
 
 better particles when eating blocks
 rays ?
+
+broken generator keeps power
