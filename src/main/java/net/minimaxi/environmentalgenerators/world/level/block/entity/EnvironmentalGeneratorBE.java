@@ -4,10 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -30,8 +30,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvider {
-    private final GeneratorEnergy energyStorage = new GeneratorEnergy(100000, 0, 1000);
+    private final GeneratorEnergy energyStorage;
     private boolean enabled = true;
+    private final int tier;
+    private int energyProducedLastWorkingTick;
+    private boolean soundON = true;
+    private boolean particlesON = true;
+
+    public EnvironmentalGeneratorBE(BlockPos pPos, BlockState pBlockState) {
+        super(ModBlockEntities.ENVIRONMENTAL_GENERATOR_BE.get(), pPos, pBlockState);
+        this.tier = pBlockState.getBlock() instanceof EnvironmentalGeneratorBlock block ? block.getTier() : 1;
+    }
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -42,6 +51,10 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                 case 2 -> energyStorage.getMaxEnergyStored() & 0xFFFF;
                 case 3 -> energyStorage.getMaxEnergyStored() >>> 16;
                 case 4 -> enabled ? 1 : 0;
+                case 5 -> getAreaSize();
+                case 6 -> getEnergyProducedLastWorkingTick();
+                case 7 -> soundON ? 1 : 0;
+                case 8 -> particlesON ? 1 : 0;
                 default -> 0;
             };
         }
@@ -51,9 +64,30 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
 
         @Override
         public int getCount() {
-            return 5;
+            return 9;
         }
     };
+
+    private class GeneratorEnergy extends EnergyStorage {
+        GeneratorEnergy(int capacity) {
+            super(capacity, 0, Integer.MAX_VALUE);
+        }
+
+        int generate(int amount) {
+            int before = this.energy;
+            this.energy = Math.min(this.capacity, this.energy + amount);
+            int added = this.energy - before;
+            if (added != 0) setChanged();
+            return added;
+        }
+
+        @Override
+        public int extractEnergy(int toExtract, boolean simulate) {
+            int extracted = super.extractEnergy(toExtract, simulate);
+            if (extracted > 0 && !simulate) setChanged();
+            return extracted;
+        }
+    }
 
     public boolean isEnabled() { return enabled; }
 
@@ -68,22 +102,16 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
         return new EnvironmentalGeneratorMenu(containerId, inventory, worldPosition, data);
     }
 
+    /* custom particles
     private static SimpleParticleType eatingParticle = ParticleTypes.CRIT;
-
-    public EnvironmentalGeneratorBE(BlockPos pPos, BlockState pBlockState) {
-        super(ModBlockEntities.ENVIRONMENTAL_GENERATOR_BE.get(), pPos, pBlockState);
-    }
+    */
 
     private int getTickRate() {
-        return ModConfig.getGenerationTickRateForTier(getTier());
+        return ModConfig.getGenerationTickRateForTier(tier);
     }
 
     private int getAreaSize() {
-        return ModConfig.getAreaSizeForTier(getTier());
-    }
-
-    private int getTier() {
-        return getBlockState().getBlock() instanceof EnvironmentalGeneratorBlock b ? b.getTier() : 1;
+        return ModConfig.getAreaSizeForTier(tier);
     }
 
     @Override
@@ -91,6 +119,8 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
         super.saveAdditional(tag, registries);
         tag.put("energyStorage", energyStorage.serializeNBT(registries));
         tag.putBoolean("enabled", enabled);
+        tag.putBoolean("soundON", soundON);
+        tag.putBoolean("particlesON", particlesON);
     }
 
     @Override
@@ -98,6 +128,8 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
         super.loadAdditional(tag, registries);
         if (tag.contains("energyStorage")) energyStorage.deserializeNBT(registries, tag.get("energyStorage"));
         if (tag.contains("enabled")) enabled = tag.getBoolean("enabled");
+        if (tag.contains("soundON")) soundON = tag.getBoolean("soundON");
+        if (tag.contains("particlesON")) particlesON = tag.getBoolean("particlesON");
     }
 
     public IEnergyStorage getEnergyStorage() {
@@ -141,13 +173,30 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                             // for breaking sounds per block type
                             // soundsToPlay.putIfAbsent(state.getBlock(), pos.immutable());
 
-                            // break sound + break particles
-                            level.levelEvent(2001, pos, Block.getId(state));
+                            boolean sound = be.getSoundON();
+                            boolean particles = be.getParticlesON();
 
-                            /* just the sound
-                            level.playSound(null, pos, state.getSoundType().getBreakSound(),
-                                    SoundSource.BLOCKS, 1.0F, 1.0F);
-                            */
+                            if(sound && particles) {
+                                level.levelEvent(2001, pos, Block.getId(state));
+                            } else if (sound) {
+                                level.playSound(null, pos, state.getSoundType().getBreakSound(),
+                                        SoundSource.BLOCKS, 1.0F, 1.0F);
+                            } else if (particles) {
+                                if(level instanceof ServerLevel sl) {
+                                    sl.sendParticles(
+                                            new net.minecraft.core.particles.BlockParticleOption(
+                                                    ParticleTypes.BLOCK, state),
+                                            pos.getX() + 0.5,
+                                            pos.getY() + 0.5,
+                                            pos.getZ() + 0.5,
+                                            10,
+                                            0.25,
+                                            0.25,
+                                            0.25,
+                                            0.05
+                                    );
+                                }
+                            }
 
                             Block replacement = entry.pickReplacement(level.random);
                             if (replacement == null) {
@@ -167,12 +216,13 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                 }*/
 
                 int energyGenerated = be.energyStorage.generate(energyToGenerate);
+                be.setEnergyProducedLastWorkingTick(energyGenerated);
 
                 if(energyGenerated > 0) {
                     if (!blockState.getValue(EnvironmentalGeneratorBlock.ACTIVE)) {
                         level.setBlock(blockPos, blockState.setValue(EnvironmentalGeneratorBlock.ACTIVE, true), Block.UPDATE_ALL);
                     }
-
+                    /* custom particles
                     if (level instanceof ServerLevel serverLevel) {
                         for (BlockPos pos : blockPosToEat) {
                             serverLevel.sendParticles(
@@ -184,7 +234,7 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                                     0.25, 0.25, 0.25,
                                     0.02);
                         }
-                    }
+                    }*/
                 } else {
                     if (blockState.getValue(EnvironmentalGeneratorBlock.ACTIVE)) {
                         level.setBlock(blockPos, blockState.setValue(EnvironmentalGeneratorBlock.ACTIVE, false), Block.UPDATE_ALL);
@@ -217,24 +267,27 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
         return getBlockState().getBlock().getName();
     }
 
-    private class GeneratorEnergy extends EnergyStorage {
-        GeneratorEnergy(int capacity, int maxReceive, int maxExtract) {
-            super(capacity, maxReceive, maxExtract);
-        }
+    public void setEnergyProducedLastWorkingTick(int energy) {
+        this.energyProducedLastWorkingTick = energy;
+    }
 
-        int generate(int amount) {
-            int before = this.energy;
-            this.energy = Math.min(this.capacity, this.energy + amount);
-            int added = this.energy - before;
-            if (added != 0) setChanged();
-            return added;
-        }
+    public int getEnergyProducedLastWorkingTick() {
+        return energyProducedLastWorkingTick;
+    }
 
-        @Override
-        public int extractEnergy(int toExtract, boolean simulate) {
-            int extracted = super.extractEnergy(toExtract, simulate);
-            if (extracted > 0 && !simulate) setChanged();
-            return extracted;
-        }
+    public void setSoundON(boolean soundON) {
+        this.soundON = soundON;
+    }
+
+    public boolean getSoundON() {
+        return soundON;
+    }
+
+    public void setParticlesON(boolean particlesON) {
+        this.particlesON = particlesON;
+    }
+
+    public boolean getParticlesON() {
+        return particlesON;
     }
 }

@@ -44,7 +44,8 @@ public class VolumeRendererOverlay {
     }
 
     public static void set(ResourceKey<Level> dim, Vec3i pos, int range) {
-        overlays.put(new OverlayKey(dim, pos), new OverlayInfo(COLORS[ThreadLocalRandom.current().nextInt(COLORS.length)], range));
+        int colorIndex = ThreadLocalRandom.current().nextInt(COLORS.length);
+        overlays.put(new OverlayKey(dim, pos), new OverlayInfo(colorIndex, range));
     }
 
     public static void remove(ResourceKey<Level> dim, Vec3i pos) {

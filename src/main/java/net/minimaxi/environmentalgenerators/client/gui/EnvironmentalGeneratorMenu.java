@@ -14,6 +14,10 @@ import net.minimaxi.environmentalgenerators.world.level.block.entity.Environment
 public class EnvironmentalGeneratorMenu extends AbstractContainerMenu {
     public static final int BUTTON_OFF = 0;
     public static final int BUTTON_ON = 1;
+    public static final int BUTTON_SOUND_ON = 2;
+    public static final int BUTTON_SOUND_OFF = 3;
+    public static final int BUTTON_PARTICLES_ON = 4;
+    public static final int BUTTON_PARTICLES_OFF = 5;
 
     private final BlockPos pos;
     private final ContainerData data;
@@ -21,18 +25,20 @@ public class EnvironmentalGeneratorMenu extends AbstractContainerMenu {
 
     // client constructor (called from the MenuType)
     public EnvironmentalGeneratorMenu(int id, Inventory inv, FriendlyByteBuf buf) {
-        this(id, inv, buf.readBlockPos(), new SimpleContainerData(5));
+        this(id, inv, buf.readBlockPos(), new SimpleContainerData(9));
     }
 
     // server constructor
     public EnvironmentalGeneratorMenu(int id, Inventory inv, BlockPos pos, ContainerData data) {
         super(ModMenuTypes.ENVIRONMENTAL_GENERATOR_MENU.get(), id);
-        checkContainerDataCount(data, 5);
+        checkContainerDataCount(data, 9);
         this.pos = pos;
         this.data = data;
         this.level = inv.player.level();
         addDataSlots(data); // enables automatic syncing
     }
+
+    public BlockPos getPos() { return pos; }
 
     public int getEnergy() {
         return (data.get(0) & 0xFFFF) | (data.get(1) << 16);
@@ -46,6 +52,20 @@ public class EnvironmentalGeneratorMenu extends AbstractContainerMenu {
         return data.get(4) != 0;
     }
 
+    public int getAreaSize() { return data.get(5); }
+
+    public int getEnergyProducedLastWorkingTick() {
+        return data.get(6);
+    }
+
+    public boolean isSoundON() {
+        return data.get(7) != 0;
+    }
+
+    public boolean isParticlesON() {
+        return data.get(8) != 0;
+    }
+
     // Called on the server when the client presses a button
     @Override
     public boolean clickMenuButton(Player player, int id) {
@@ -56,6 +76,18 @@ public class EnvironmentalGeneratorMenu extends AbstractContainerMenu {
                     return true;
                 case BUTTON_OFF:
                     be.setEnabled(false);
+                    return true;
+                case BUTTON_SOUND_ON:
+                    be.setSoundON(true);
+                    return true;
+                case BUTTON_SOUND_OFF:
+                    be.setSoundON(false);
+                    return true;
+                case BUTTON_PARTICLES_ON:
+                    be.setParticlesON(true);
+                    return true;
+                case BUTTON_PARTICLES_OFF:
+                    be.setParticlesON(false);
                     return true;
             }
         }

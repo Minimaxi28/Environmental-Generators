@@ -10,4 +10,6 @@ finish the GUI
 better particles when eating blocks
 rays ?
 
-broken generator keeps power
+broken generator keeps power in item
+
+use getEnergyProducedLastWorkingTick() in the GUI ?

@@ -18,8 +18,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minimaxi.environmentalgenerators.ModConfig;
-import net.minimaxi.environmentalgenerators.client.VolumeRendererOverlay;
 import net.minimaxi.environmentalgenerators.world.level.block.entity.ModBlockEntities;
 import net.minimaxi.environmentalgenerators.world.level.block.entity.EnvironmentalGeneratorBE;
 import org.jetbrains.annotations.Nullable;
@@ -47,6 +45,10 @@ public class EnvironmentalGeneratorBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false));
     }
 
+    public int getTier() {
+        return tier;
+    }
+
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         return new EnvironmentalGeneratorBE(blockPos, blockState);
@@ -57,10 +59,6 @@ public class EnvironmentalGeneratorBlock extends BaseEntityBlock {
         if (level.isClientSide()) return null;
 
         return createTickerHelper(type, ModBlockEntities.ENVIRONMENTAL_GENERATOR_BE.get(), EnvironmentalGeneratorBE::serverTick);
-    }
-
-    public int getTier() {
-        return tier;
     }
 
     @Override
@@ -75,17 +73,6 @@ public class EnvironmentalGeneratorBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (player.isShiftKeyDown()) {
-            if (level.isClientSide) {
-                if(VolumeRendererOverlay.has(level.dimension(), pos)) {
-                    VolumeRendererOverlay.remove(level.dimension(), pos);
-                } else {
-                    VolumeRendererOverlay.set(level.dimension(), pos, getRange());
-                }
-            }
-            return InteractionResult.SUCCESS;
-        }
-
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
@@ -95,9 +82,5 @@ public class EnvironmentalGeneratorBlock extends BaseEntityBlock {
             player.openMenu((MenuProvider) blockEntity, pos);
         }
         return InteractionResult.CONSUME;
-    }
-
-    public int getRange() {
-        return ModConfig.getAreaSizeForTier(tier);
     }
 }

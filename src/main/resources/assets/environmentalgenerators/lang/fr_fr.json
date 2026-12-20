@@ -1,0 +1,11 @@
+{
+  "block.environmentalgenerators.environmental_generator_t1": "Générateur environnemental T1",
+  "block.environmentalgenerators.environmental_generator_t2": "Générateur environnemental T2",
+  "block.environmentalgenerators.environmental_generator_t3": "Générateur environnemental T3",
+  "block.environmentalgenerators.environmental_generator_t4": "Générateur environnemental T4",
+  "creativetab.environmentalgenerators.title": "Environmental Generators",
+  "menu.environmentalgenerators.status": "État:",
+  "menu.environmentalgenerators.particles": "Particules:",
+  "menu.environmentalgenerators.sound": "Son:",
+  "menu.environmentalgenerators.area_overlay": "Zone de travail:"
+}
