@@ -26,8 +26,6 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
 
 public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvider {
     private final GeneratorEnergy energyStorage;
@@ -40,6 +38,7 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
     public EnvironmentalGeneratorBE(BlockPos pPos, BlockState pBlockState) {
         super(ModBlockEntities.ENVIRONMENTAL_GENERATOR_BE.get(), pPos, pBlockState);
         this.tier = pBlockState.getBlock() instanceof EnvironmentalGeneratorBlock block ? block.getTier() : 1;
+        this.energyStorage = new GeneratorEnergy(ModConfig.getEnergyStorageForTier(this.tier));
     }
 
     private final ContainerData data = new ContainerData() {
@@ -149,7 +148,8 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
             int room = be.energyStorage.getMaxEnergyStored() - be.energyStorage.getEnergyStored();
 
             if (room > 0) {
-                List<BlockPos> blockPosToEat = new ArrayList<>();
+                // for custom particles
+                // List<BlockPos> blockPosToEat = new ArrayList<>();
                 // for breaking sounds per block type
                 // Map<Block, BlockPos> soundsToPlay = new HashMap<>();
 
@@ -169,7 +169,9 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                         if (energyToGenerate + entry.energyPerGenerationTick() > room) continue;
 
                         if(level.random.nextFloat() * 100.0F < entry.consumeChance()) {
-                            blockPosToEat.add(pos.immutable());
+                            // for custom particles
+                            //blockPosToEat.add(pos.immutable());
+
                             // for breaking sounds per block type
                             // soundsToPlay.putIfAbsent(state.getBlock(), pos.immutable());
 
