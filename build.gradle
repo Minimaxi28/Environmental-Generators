@@ -37,6 +37,23 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+
+    maven {
+        url "https://maven.latvian.dev/releases"
+        content {
+            includeGroup "dev.latvian.mods"
+            includeGroup "dev.latvian.apps"
+        }
+    }
+
+    maven {
+        url 'https://jitpack.io'
+        content {
+            includeGroup "com.github.rtyley"
+        }
+    }
+
+    maven { url = "https://maven.blamejared.com/" }
 }
 
 base {
@@ -121,6 +138,10 @@ neoForge {
 // a dependency that will be present for runtime testing but that is
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
+    localRuntime {
+        canBeConsumed = false
+        canBeResolved = false
+    }
     runtimeClasspath.extendsFrom localRuntime
 }
 
@@ -147,10 +168,14 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    implementation "curse.maven:jade-324717:8591319"
-    implementation "curse.maven:mekanism-268560:7904058"
+    localRuntime "curse.maven:jade-324717:8591319"
+    localRuntime "curse.maven:mekanism-268560:7904058"
+    localRuntime "curse.maven:spark-361579:6225208"
 
-    implementation "curse.maven:spark-361579:6225208"
+    api("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
+    localRuntime "curse.maven:rhino-416294:8463898"
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
