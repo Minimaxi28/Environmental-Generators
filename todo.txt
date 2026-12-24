@@ -3,13 +3,13 @@ KubeJS integration
 
 more configs
 
-more possible recipes ?
+more possible recipe types ?
 
 finish the GUI
 
-better particles when eating blocks
-rays ?
+custom particles when eating blocks ?
+rays to blocks eaten ?
 
-broken generator keeps power in item
+broken generator keeps power in item form
 
 use getEnergyProducedLastWorkingTick() in the GUI ?

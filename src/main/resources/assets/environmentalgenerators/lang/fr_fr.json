@@ -3,9 +3,16 @@
   "block.environmentalgenerators.environmental_generator_t2": "Générateur environnemental T2",
   "block.environmentalgenerators.environmental_generator_t3": "Générateur environnemental T3",
   "block.environmentalgenerators.environmental_generator_t4": "Générateur environnemental T4",
-  "creativetab.environmentalgenerators.title": "Environmental Generators",
+  "creativetab.environmentalgenerators.title": "Générateurs environnementaux",
   "menu.environmentalgenerators.status": "État:",
   "menu.environmentalgenerators.particles": "Particules:",
   "menu.environmentalgenerators.sound": "Son:",
-  "menu.environmentalgenerators.area_overlay": "Zone de travail:"
+  "menu.environmentalgenerators.area_overlay": "Zone de travail:",
+  "jei.environmentalgenerators.title": "Générateurs environnementaux",
+  "jei.environmentalgenerators.fe_per_working_tick.tooltip": "Quantité de FE que le bloc générera à chaque tick de fonctionnement",
+  "jei.environmentalgenerators.decays_into": "Se désintègre en:",
+  "jei.environmentalgenerators.block_never_decays": "Le bloc ne se désintègre jamais",
+  "jei.environmentalgenerators.block_will_decay_into_air": "Le bloc se désintégrera en air",
+  "jei.environmentalgenerators.chance": "%s%% de chances",
+  "jei.environmentalgenerators.chance_to_decay": "%s%% de chances de se désintégrer"
 }
