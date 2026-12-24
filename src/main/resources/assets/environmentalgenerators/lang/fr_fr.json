@@ -9,7 +9,7 @@
   "menu.environmentalgenerators.sound": "Son:",
   "menu.environmentalgenerators.area_overlay": "Zone de travail:",
   "jei.environmentalgenerators.title": "Générateurs environnementaux",
-  "jei.environmentalgenerators.fe_per_working_tick.tooltip": "Quantité de FE que le bloc générera à chaque tick de fonctionnement",
+  "jei.environmentalgenerators.fe_per_generation_tick.tooltip": "Quantité de FE que le bloc générera à chaque tick de generation",
   "jei.environmentalgenerators.decays_into": "Se désintègre en:",
   "jei.environmentalgenerators.block_never_decays": "Le bloc ne se désintègre jamais",
   "jei.environmentalgenerators.block_will_decay_into_air": "Le bloc se désintégrera en air",

@@ -187,7 +187,7 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
 
         if (mouseX >= lightningSpriteX && mouseX < lightningSpriteX + 16
                 && mouseY >= lightningSpriteY && mouseY < lightningSpriteY + 16) {
-            tooltip.add(Component.translatable("jei.environmentalgenerators.fe_per_working_tick.tooltip"));
+            tooltip.add(Component.translatable("jei.environmentalgenerators.fe_per_generation_tick.tooltip"));
         }
     }
 }

@@ -9,7 +9,7 @@
   "menu.environmentalgenerators.sound": "Sound:",
   "menu.environmentalgenerators.area_overlay": "Working Area:",
   "jei.environmentalgenerators.title": "Environmental generators",
-  "jei.environmentalgenerators.fe_per_working_tick.tooltip": "Number of FE the block will generate every working tick",
+  "jei.environmentalgenerators.fe_per_generation_tick.tooltip": "Number of FE the block will generate every generation tick",
   "jei.environmentalgenerators.decays_into": "Decays into:",
   "jei.environmentalgenerators.block_never_decays": "Block never decays",
   "jei.environmentalgenerators.block_will_decay_into_air": "Block will decay into air",
