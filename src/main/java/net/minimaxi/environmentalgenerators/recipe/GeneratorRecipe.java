@@ -131,9 +131,16 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
             return DataResult.success(list);
         });
 
+        private static final Codec<Integer> ENERGY_CODEC = Codec.LONG
+                .validate(v -> v >= 0 && v <= Integer.MAX_VALUE
+                        ? DataResult.success(v)
+                        : DataResult.error(() -> "energyPerGenerationTick must be between 0 and "
+                        + Integer.MAX_VALUE + ", got " + v))
+                .xmap(Long::intValue, Integer::longValue);
+
         private static final MapCodec<GeneratorRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 BLOCKS_OR_TAG_CODEC.forGetter(GeneratorRecipe::blocksOrTag),
-                Codec.intRange(0, Integer.MAX_VALUE).fieldOf("energyPerGenerationTick").forGetter(GeneratorRecipe::energyPerGenerationTick),
+                ENERGY_CODEC.fieldOf("energyPerGenerationTick").forGetter(GeneratorRecipe::energyPerGenerationTick),
                 Codec.floatRange(0.0F, 100.0F).optionalFieldOf("consumeChance", 0.0F).forGetter(GeneratorRecipe::consumeChance),
                 BECOMES_CODEC.optionalFieldOf("becomes", List.of()).forGetter(GeneratorRecipe::becomes)
         ).apply(inst, GeneratorRecipe::new));
