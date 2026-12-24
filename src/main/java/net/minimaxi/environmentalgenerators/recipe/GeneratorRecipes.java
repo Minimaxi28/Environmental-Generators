@@ -9,10 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public final class GeneratorRecipes {
     public record Entry(int energyPerGenerationTick, float consumeChance, List<GeneratorRecipe.Conversion> becomes, float becomesTotal) {
@@ -55,11 +52,19 @@ public final class GeneratorRecipes {
         if (manager != cachedFor) {
             Map<Block, Entry> blocks = new HashMap<>();
             List<TagEntry> tags = new ArrayList<>();
-            for (RecipeHolder<GeneratorRecipe> holder : manager.getAllRecipesFor(ModRecipes.GENERATOR_TYPE.get())) {
+
+            List<RecipeHolder<GeneratorRecipe>> recipes =
+                    new ArrayList<>(manager.getAllRecipesFor(ModRecipes.GENERATOR_TYPE.get()));
+            recipes.sort(Comparator.comparing((RecipeHolder<GeneratorRecipe> h) -> h.id()));
+
+            for (RecipeHolder<GeneratorRecipe> holder : recipes) {
                 GeneratorRecipe recipe = holder.value();
                 Entry entry = new Entry(recipe.energyPerGenerationTick(), recipe.consumeChance(), recipe.becomes());
                 recipe.blocksOrTag().ifLeft(list -> {
-                    for (Block block : list) blocks.put(block, entry);
+                    for (Block block : list) {
+                        blocks.merge(block, entry, (old, neu) ->
+                                neu.energyPerGenerationTick() > old.energyPerGenerationTick() ? neu : old);
+                    }
                 });
                 recipe.blocksOrTag().ifRight(tag -> tags.add(new TagEntry(tag, entry)));
             }
