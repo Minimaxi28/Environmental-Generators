@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.Block;
 import java.util.List;
 import java.util.stream.Stream;
 
-public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, int energyPerGenerationTick, float consumeChance, List<Conversion> becomes) implements Recipe<RecipeInput> {
+public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, int energy, float decayChance, List<Conversion> becomes) implements Recipe<RecipeInput> {
 
     public GeneratorRecipe {
         becomes = List.copyOf(becomes);
@@ -109,8 +109,15 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
 
             @Override
             public <T> DataResult<Either<List<Block>, TagKey<Block>>> decode(DynamicOps<T> ops, MapLike<T> input) {
-                if (input.get("blocks") != null && input.get("tag") != null) {
-                    return DataResult.error(() -> "Generator recipe must specify either \"blocks\" or \"tag\", not both");
+                T blocks = input.get("blocks");
+                T tag = input.get("tag");
+
+                if (blocks != null && tag != null) {
+                    return DataResult.error(() -> "Generator recipe has both \"blocks\" " + blocks
+                            + " and \"tag\" " + tag + ". Keep only one: remove .blocks(...) or .tag(...)");
+                }
+                if (blocks == null && tag == null) {
+                    return DataResult.error(() -> "Generator recipe has no input. Add .blocks(['...']) or .tag('...')");
                 }
                 return inner.decode(ops, input);
             }
@@ -134,14 +141,14 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
         private static final Codec<Integer> ENERGY_CODEC = Codec.LONG
                 .validate(v -> v >= 0 && v <= Integer.MAX_VALUE
                         ? DataResult.success(v)
-                        : DataResult.error(() -> "energyPerGenerationTick must be between 0 and "
+                        : DataResult.error(() -> "energy must be between 0 and "
                         + Integer.MAX_VALUE + ", got " + v))
                 .xmap(Long::intValue, Integer::longValue);
 
         private static final MapCodec<GeneratorRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 BLOCKS_OR_TAG_CODEC.forGetter(GeneratorRecipe::blocksOrTag),
-                ENERGY_CODEC.fieldOf("energyPerGenerationTick").forGetter(GeneratorRecipe::energyPerGenerationTick),
-                Codec.floatRange(0.0F, 100.0F).optionalFieldOf("consumeChance", 0.0F).forGetter(GeneratorRecipe::consumeChance),
+                ENERGY_CODEC.fieldOf("energy").forGetter(GeneratorRecipe::energy),
+                Codec.floatRange(0.0F, 100.0F).optionalFieldOf("decayChance", 0.0F).forGetter(GeneratorRecipe::decayChance),
                 BECOMES_CODEC.optionalFieldOf("becomes", List.of()).forGetter(GeneratorRecipe::becomes)
         ).apply(inst, GeneratorRecipe::new));
 
@@ -165,8 +172,8 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
 
         private static final StreamCodec<RegistryFriendlyByteBuf, GeneratorRecipe> STREAM_CODEC = StreamCodec.composite(
                 BLOCKS_OR_TAG_STREAM_CODEC, GeneratorRecipe::blocksOrTag,
-                ByteBufCodecs.VAR_INT, GeneratorRecipe::energyPerGenerationTick,
-                ByteBufCodecs.FLOAT, GeneratorRecipe::consumeChance,
+                ByteBufCodecs.VAR_INT, GeneratorRecipe::energy,
+                ByteBufCodecs.FLOAT, GeneratorRecipe::decayChance,
                 Conversion.STREAM_CODEC.apply(ByteBufCodecs.list()), GeneratorRecipe::becomes,
                 GeneratorRecipe::new
         );

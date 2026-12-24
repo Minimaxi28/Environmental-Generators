@@ -171,6 +171,7 @@ dependencies {
     localRuntime "curse.maven:jade-324717:8591319"
     localRuntime "curse.maven:mekanism-268560:7904058"
     localRuntime "curse.maven:spark-361579:6225208"
+    localRuntime "curse.maven:probejs-585406:8304356"
 
     api("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
     localRuntime "curse.maven:rhino-416294:8463898"

@@ -1,0 +1,1 @@
+net.minimaxi.environmentalgenerators.compat.kubejs.EnvironmentalGeneratorKubeJSPlugin environmentalgenerators

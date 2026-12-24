@@ -165,10 +165,10 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                     GeneratorRecipes.Entry entry = GeneratorRecipes.getEntry(level, state);
                     if (entry == null) continue;
 
-                    if (entry.consumeChance() > 0.0F) {
-                        if (energyToGenerate + entry.energyPerGenerationTick() > room) continue;
+                    if (entry.decayChance() > 0.0F) {
+                        if (energyToGenerate + entry.energy() > room) continue;
 
-                        if(level.random.nextFloat() * 100.0F < entry.consumeChance()) {
+                        if(level.random.nextFloat() * 100.0F < entry.decayChance()) {
                             // for custom particles
                             //blockPosToEat.add(pos.immutable());
 
@@ -208,7 +208,7 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                             }
                         }
                     }
-                    energyToGenerate += entry.energyPerGenerationTick();
+                    energyToGenerate += entry.energy();
                 }
                 /* for breaking sounds per block type
                 for (Map.Entry<Block, BlockPos> e : soundsToPlay.entrySet()) {

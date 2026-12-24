@@ -12,10 +12,10 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public final class GeneratorRecipes {
-    public record Entry(int energyPerGenerationTick, float consumeChance, List<GeneratorRecipe.Conversion> becomes, float becomesTotal) {
+    public record Entry(int energy, float decayChance, List<GeneratorRecipe.Conversion> becomes, float becomesTotal) {
 
-        public Entry(int energyPerGenerationTick, float consumeChance, List<GeneratorRecipe.Conversion> becomes) {
-            this(energyPerGenerationTick, consumeChance, becomes, sum(becomes));
+        public Entry(int energy, float decayChance, List<GeneratorRecipe.Conversion> becomes) {
+            this(energy, decayChance, becomes, sum(becomes));
         }
 
         private static float sum(List<GeneratorRecipe.Conversion> list) {
@@ -59,11 +59,11 @@ public final class GeneratorRecipes {
 
             for (RecipeHolder<GeneratorRecipe> holder : recipes) {
                 GeneratorRecipe recipe = holder.value();
-                Entry entry = new Entry(recipe.energyPerGenerationTick(), recipe.consumeChance(), recipe.becomes());
+                Entry entry = new Entry(recipe.energy(), recipe.decayChance(), recipe.becomes());
                 recipe.blocksOrTag().ifLeft(list -> {
                     for (Block block : list) {
                         blocks.merge(block, entry, (old, neu) ->
-                                neu.energyPerGenerationTick() > old.energyPerGenerationTick() ? neu : old);
+                                neu.energy() > old.energy() ? neu : old);
                     }
                 });
                 recipe.blocksOrTag().ifRight(tag -> tags.add(new TagEntry(tag, entry)));
@@ -78,7 +78,7 @@ public final class GeneratorRecipes {
 
         Entry best = null;
         for (TagEntry te : tagCache) {
-            if (state.is(te.tag()) && (best == null || te.entry().energyPerGenerationTick() > best.energyPerGenerationTick())) {
+            if (state.is(te.tag()) && (best == null || te.entry().energy() > best.energy())) {
                 best = te.entry();
             }
         }

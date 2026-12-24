@@ -92,8 +92,8 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
 
         int x = recipeOutputX;
 
-        // recipe.consumeChance() == 0 is handled in draw() to add the info.png image
-        if (recipe.consumeChance() != 0 && recipe.becomes().isEmpty()) {
+        // recipe.decayChance() == 0 is handled in draw() to add the info.png image
+        if (recipe.decayChance() != 0 && recipe.becomes().isEmpty()) {
             IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.OUTPUT, x, recipeOutputY);
             addBlock(output, Blocks.BARRIER);
             output.addRichTooltipCallback((slotView, tooltip) ->
@@ -155,7 +155,7 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
         background.draw(guiGraphics);
 
         // if block never decays, add the information I sprite in place of the output
-        if (recipeHolder.value().consumeChance() == 0) {
+        if (recipeHolder.value().decayChance() == 0) {
             guiGraphics.blitSprite(INFO_SPRITE, recipeOutputX, recipeOutputY, 16, 16);
         }
 
@@ -165,10 +165,10 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
         Font font = Minecraft.getInstance().font;
 
         // "Chance to decay" text
-        guiGraphics.drawString(font, Component.translatable("jei.environmentalgenerators.chance_to_decay", formatChance(recipeHolder.value().consumeChance())), chanceToDecayTextX, chanceToDecayTextY, 0xFFFFFF);
+        guiGraphics.drawString(font, Component.translatable("jei.environmentalgenerators.chance_to_decay", formatChance(recipeHolder.value().decayChance())), chanceToDecayTextX, chanceToDecayTextY, 0xFFFFFF);
 
         // make the "XX FE" text always on the left of the lightning strike sprite, close to it
-        Component energyPerTickText = Component.literal(recipeHolder.value().energyPerGenerationTick() + " FE");
+        Component energyPerTickText = Component.literal(recipeHolder.value().energy() + " FE");
         int energyPerTickX = backgroundWidth - 17 - font.width(energyPerTickText) - 2;
         guiGraphics.drawString(font, energyPerTickText, energyPerTickX, 5, 0xFFFFFFFF);
 
@@ -179,7 +179,7 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
     @Override
     public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<GeneratorRecipe> recipeHolder,
                            IRecipeSlotsView slots, double mouseX, double mouseY) {
-        if (recipeHolder.value().consumeChance() == 0
+        if (recipeHolder.value().decayChance() == 0
                 && mouseX >= recipeOutputX && mouseX < recipeOutputX + 16
                 && mouseY >= recipeOutputY && mouseY < recipeOutputY + 16) {
             tooltip.add(Component.translatable("jei.environmentalgenerators.block_never_decays"));
