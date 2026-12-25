@@ -1,11 +1,6 @@
-JEI integration
-KubeJS integration
-
-more configs
+more configs ?
 
 more possible recipe types ?
-
-finish the GUI
 
 custom particles when eating blocks ?
 rays to blocks eaten ?
