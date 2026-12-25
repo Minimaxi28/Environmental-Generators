@@ -1,0 +1,6 @@
+{
+  "type": "environmentalgenerators:generator",
+  "tag": "minecraft:leaves",
+  "energy": 25,
+  "decayChance": 10
+}

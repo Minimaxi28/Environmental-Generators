@@ -1,0 +1,10 @@
+{
+  "type": "environmentalgenerators:generator",
+  "blocks": ["minecraft:lava"],
+  "energy": 100,
+  "decayChance": 5.0,
+  "becomes": [
+    {"block": "minecraft:obsidian", "weight": 20},
+    {"block": "minecraft:air", "weight": 80}
+  ]
+}

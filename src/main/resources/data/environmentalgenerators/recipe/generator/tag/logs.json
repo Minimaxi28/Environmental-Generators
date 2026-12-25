@@ -1,0 +1,6 @@
+{
+  "type": "environmentalgenerators:generator",
+  "tag": "minecraft:logs",
+  "energy": 100,
+  "decayChance": 10
+}

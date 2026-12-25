@@ -1,0 +1,10 @@
+{
+  "type": "environmentalgenerators:generator",
+  "blocks": ["minecraft:magma_block"],
+  "energy": 200,
+  "decayChance": 10.0,
+  "becomes": [
+    {"block": "minecraft:obsidian", "weight": 20},
+    {"block": "minecraft:netherrack", "weight": 80}
+  ]
+}

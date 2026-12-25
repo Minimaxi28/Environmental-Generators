@@ -1,0 +1,9 @@
+{
+  "type": "environmentalgenerators:generator",
+  "blocks": ["minecraft:ancient_debris"],
+  "energy": 200,
+  "decayChance": 1,
+  "becomes": [
+    {"block": "minecraft:netherrack", "weight": 1}
+  ]
+}

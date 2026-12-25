@@ -1,0 +1,6 @@
+{
+  "type": "environmentalgenerators:generator",
+  "tag": "c:storage_blocks/coal",
+  "energy": 250,
+  "decayChance": 4
+}

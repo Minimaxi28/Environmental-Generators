@@ -38,6 +38,3 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-
-
-/src/main/resources/data/environmentalgenerators/recipe/generator
