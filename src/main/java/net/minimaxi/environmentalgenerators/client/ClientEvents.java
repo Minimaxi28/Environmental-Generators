@@ -1,3 +1,10 @@
+/*
+ * Adapted from Torchmaster by Xalcon
+ * https://github.com/Xalcon/TorchMaster/blob/mc/1.21.1/neoforge/src/main/java/net/xalcon/torchmaster/TorchmasterClientEventHandler.java
+ * Copyright (c) 2024 Xalcon, MIT License
+ * See src/main/resources/THIRD_PARTY_LICENSES.txt
+ */
+
 package net.minimaxi.environmentalgenerators.client;
 
 import net.minecraft.client.Minecraft;
