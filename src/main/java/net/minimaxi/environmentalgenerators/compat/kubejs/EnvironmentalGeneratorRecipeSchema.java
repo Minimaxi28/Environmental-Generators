@@ -34,6 +34,10 @@ public interface EnvironmentalGeneratorRecipeSchema {
             .key("becomes", ComponentRole.OTHER)
             .defaultOptional();
 
-    RecipeSchema SCHEMA = new RecipeSchema(ENERGY, BLOCKS, TAG, DECAY_CHANCE, BECOMES)
+    RecipeKey<Boolean> ONLY_FLUID_SOURCE_COUNTS = BooleanComponent.BOOLEAN
+            .key("onlyFluidSourceCounts", ComponentRole.OTHER)
+            .optional(true);
+
+    RecipeSchema SCHEMA = new RecipeSchema(ENERGY, BLOCKS, TAG, DECAY_CHANCE, BECOMES, ONLY_FLUID_SOURCE_COUNTS)
             .constructor(ENERGY);
 }

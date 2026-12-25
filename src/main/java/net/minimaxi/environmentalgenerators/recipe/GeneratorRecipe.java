@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.Block;
 import java.util.List;
 import java.util.stream.Stream;
 
-public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, int energy, float decayChance, List<Conversion> becomes) implements Recipe<RecipeInput> {
+public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, int energy, float decayChance, List<Conversion> becomes, boolean onlyFluidSourceCounts) implements Recipe<RecipeInput> {
 
     public GeneratorRecipe {
         becomes = List.copyOf(becomes);
@@ -141,7 +141,8 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
                 BLOCKS_OR_TAG_CODEC.forGetter(GeneratorRecipe::blocksOrTag),
                 ENERGY_CODEC.fieldOf("energy").forGetter(GeneratorRecipe::energy),
                 Codec.floatRange(0.0F, 100.0F).optionalFieldOf("decayChance", 0.0F).forGetter(GeneratorRecipe::decayChance),
-                BECOMES_CODEC.optionalFieldOf("becomes", List.of()).forGetter(GeneratorRecipe::becomes)
+                BECOMES_CODEC.optionalFieldOf("becomes", List.of()).forGetter(GeneratorRecipe::becomes),
+                Codec.BOOL.optionalFieldOf("onlyFluidSourceCounts", true).forGetter(GeneratorRecipe::onlyFluidSourceCounts)
         ).apply(inst, GeneratorRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, List<Block>> BLOCKS_STREAM_CODEC =
@@ -167,6 +168,7 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
                 ByteBufCodecs.VAR_INT, GeneratorRecipe::energy,
                 ByteBufCodecs.FLOAT, GeneratorRecipe::decayChance,
                 Conversion.STREAM_CODEC.apply(ByteBufCodecs.list()), GeneratorRecipe::becomes,
+                ByteBufCodecs.BOOL, GeneratorRecipe::onlyFluidSourceCounts,
                 GeneratorRecipe::new
         );
 
