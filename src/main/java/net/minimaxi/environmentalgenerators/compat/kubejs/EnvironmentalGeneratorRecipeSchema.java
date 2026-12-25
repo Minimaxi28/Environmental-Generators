@@ -26,10 +26,10 @@ public interface EnvironmentalGeneratorRecipeSchema {
             .key("decayChance", ComponentRole.OTHER)
             .optional(0.0F);
 
-    // [{ block: 'minecraft:water', chance: 50 }, ...]
+    // [{ block: 'minecraft:water', weight: 50 }, ...]
     RecipeKey<List<List<CustomObjectRecipeComponent.Value>>> BECOMES = RecipeComponent.builder(
                     new CustomObjectRecipeComponent.Key("block", BlockComponent.BLOCK.instance()),
-                    new CustomObjectRecipeComponent.Key("chance", NumberComponent.floatRange(0.0F, 100.0F)))
+                    new CustomObjectRecipeComponent.Key("weight", NumberComponent.floatRange(0.0F, Float.MAX_VALUE)))
             .asList()
             .key("becomes", ComponentRole.OTHER)
             .defaultOptional();

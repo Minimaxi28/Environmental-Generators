@@ -153,7 +153,7 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                 // for breaking sounds per block type
                 // Map<Block, BlockPos> soundsToPlay = new HashMap<>();
 
-                int energyToGenerate = 0;
+                long energyToGenerate = 0;
 
                 int aS = be.getAreaSize();
 
@@ -217,7 +217,7 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
                             (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
                 }*/
 
-                int energyGenerated = be.energyStorage.generate(energyToGenerate);
+                int energyGenerated = be.energyStorage.generate((int) Math.min(energyToGenerate, room));
                 be.setEnergyProducedLastWorkingTick(energyGenerated);
 
                 if(energyGenerated > 0) {
@@ -278,7 +278,10 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
     }
 
     public void setSoundON(boolean soundON) {
-        this.soundON = soundON;
+        if (this.soundON != soundON) {
+            this.soundON = soundON;
+            setChanged();
+        }
     }
 
     public boolean getSoundON() {
@@ -286,7 +289,10 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
     }
 
     public void setParticlesON(boolean particlesON) {
-        this.particlesON = particlesON;
+        if (this.particlesON != particlesON) {
+            this.particlesON = particlesON;
+            setChanged();
+        }
     }
 
     public boolean getParticlesON() {

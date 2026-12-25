@@ -33,15 +33,15 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
         becomes = List.copyOf(becomes);
     }
 
-    public record Conversion(Block block, float chance) {
+    public record Conversion(Block block, float weight) {
         public static final Codec<Conversion> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 EXISTING_BLOCK_CODEC.fieldOf("block").forGetter(Conversion::block),
-                Codec.floatRange(0.0F, 100.0F).fieldOf("chance").forGetter(Conversion::chance)
+                Codec.floatRange(0.0F, Float.MAX_VALUE).fieldOf("weight").forGetter(Conversion::weight)
         ).apply(inst, Conversion::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, Conversion> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.registry(Registries.BLOCK), Conversion::block,
-                ByteBufCodecs.FLOAT, Conversion::chance,
+                ByteBufCodecs.FLOAT, Conversion::weight,
                 Conversion::new
         );
     }
@@ -128,15 +128,7 @@ public record GeneratorRecipe(Either<List<Block>, TagKey<Block>> blocksOrTag, in
             }
         };
 
-        private static final Codec<List<Conversion>> BECOMES_CODEC = Conversion.CODEC.listOf().validate(list -> {
-            float total = 0.0F;
-            for (Conversion c : list) total += c.chance();
-            if (total > 100.0F + 0.0001F) {
-                float finalTotal = total;
-                return DataResult.error(() -> "Generator recipe \"becomes\" chances add up to " + finalTotal + ", which is over 100");
-            }
-            return DataResult.success(list);
-        });
+        private static final Codec<List<Conversion>> BECOMES_CODEC = Conversion.CODEC.listOf();
 
         private static final Codec<Integer> ENERGY_CODEC = Codec.LONG
                 .validate(v -> v >= 0 && v <= Integer.MAX_VALUE

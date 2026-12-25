@@ -13,6 +13,7 @@
   "jei.environmentalgenerators.decays_into": "Decays into:",
   "jei.environmentalgenerators.block_never_decays": "Block never decays",
   "jei.environmentalgenerators.block_will_decay_into_air": "Block will decay into air",
-  "jei.environmentalgenerators.chance": "%s%% chance",
-  "jei.environmentalgenerators.chance_to_decay": "%s%% Chance to decay"
+  "jei.environmentalgenerators.chance": "Chance: %s%%",
+  "jei.environmentalgenerators.chance_to_decay": "Chance to decay: %s%%",
+  "jei.environmentalgenerators.weight": "Weight: %s"
 }

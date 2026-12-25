@@ -12,15 +12,15 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public final class GeneratorRecipes {
-    public record Entry(int energy, float decayChance, List<GeneratorRecipe.Conversion> becomes, float becomesTotal) {
+    public record Entry(int energy, float decayChance, List<GeneratorRecipe.Conversion> becomes, double becomesTotal) {
 
         public Entry(int energy, float decayChance, List<GeneratorRecipe.Conversion> becomes) {
             this(energy, decayChance, becomes, sum(becomes));
         }
 
-        private static float sum(List<GeneratorRecipe.Conversion> list) {
-            float total = 0.0F;
-            for (GeneratorRecipe.Conversion c : list) total += c.chance();
+        private static double sum(List<GeneratorRecipe.Conversion> list) {
+            double total = 0.0F;
+            for (GeneratorRecipe.Conversion c : list) total += c.weight();
             return total;
         }
 
@@ -28,10 +28,10 @@ public final class GeneratorRecipes {
         public Block pickReplacement(RandomSource random) {
             if (becomes.isEmpty() || becomesTotal <= 0.0F) return null;
 
-            float roll = random.nextFloat() * becomesTotal;
-            float cumulative = 0.0F;
+            double roll = random.nextDouble() * becomesTotal;
+            double cumulative = 0.0F;
             for (GeneratorRecipe.Conversion c : becomes) {
-                cumulative += c.chance();
+                cumulative += c.weight();
                 if (roll < cumulative) return c.block();
             }
             return becomes.getLast().block();

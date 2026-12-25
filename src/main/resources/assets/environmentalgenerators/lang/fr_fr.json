@@ -13,6 +13,7 @@
   "jei.environmentalgenerators.decays_into": "Se désintègre en:",
   "jei.environmentalgenerators.block_never_decays": "Le bloc ne se désintègre jamais",
   "jei.environmentalgenerators.block_will_decay_into_air": "Le bloc se désintégrera en air",
-  "jei.environmentalgenerators.chance": "%s%% de chances",
-  "jei.environmentalgenerators.chance_to_decay": "%s%% de chances de se désintégrer"
+  "jei.environmentalgenerators.chance": "Probabilité: %s%%",
+  "jei.environmentalgenerators.chance_to_decay": "Probabilité de désintégration: %s%%",
+  "jei.environmentalgenerators.weight": "Poids: %s"
 }

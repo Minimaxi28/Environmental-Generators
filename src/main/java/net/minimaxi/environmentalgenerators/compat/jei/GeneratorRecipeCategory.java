@@ -99,13 +99,22 @@ public class GeneratorRecipeCategory implements IRecipeCategory<RecipeHolder<Gen
             output.addRichTooltipCallback((slotView, tooltip) ->
                     tooltip.add(Component.translatable("jei.environmentalgenerators.block_will_decay_into_air")));
         } else {
+            double totalWeight = 0.0;
+            for (GeneratorRecipe.Conversion conversion : recipe.becomes()) {
+                totalWeight += conversion.weight();
+            }
+
             for (GeneratorRecipe.Conversion conversion : recipe.becomes()) {
                 IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.OUTPUT, x, recipeOutputY);
                 addBlock(output, conversion.block());
 
-                float chance = conversion.chance();
-                output.addRichTooltipCallback((slotView, tooltip) ->
-                        tooltip.add(Component.translatable("jei.environmentalgenerators.chance", formatChance(chance))));
+                float weight = conversion.weight();
+                float chance = totalWeight > 0.0 ? (float) (weight * 100.0 / totalWeight) : 0.0F;
+
+                output.addRichTooltipCallback((slotView, tooltip) -> {
+                    tooltip.add(Component.translatable("jei.environmentalgenerators.chance", formatChance(chance)));
+                    tooltip.add(Component.translatable("jei.environmentalgenerators.weight", formatChance(weight)));
+                });
 
                 x += 18;
             }
