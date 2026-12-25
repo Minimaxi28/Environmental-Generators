@@ -1,4 +1,4 @@
-## Recipe Syntax
+# Recipe Syntax
 
 ## JSON
 
@@ -6,9 +6,10 @@
 - `"blocks"`: a list of input block IDs, such as `["minecraft:stone", "minecraft:dirt"]`. It must not be empty.
 - `"tag"`: a single input block tag, written without `#`, such as `"minecraft:logs"`.
 - Each recipe needs exactly one of `"blocks"` or `"tag"`.
-- `"energy"`: the amount of FE generated every generation tick (max = 2147483647). The generation tick is set in `config/environmentalgenerators-server.toml` (generationTickRate).
-- `"decayChance"` (optional): the percent chance (0–100) that the block decays each generation tick. If omitted, it never decays.
-- `"becomes"` (optional): the blocks a decayed block can turn into. Each entry has a `"block"` and a `"chance"`. Chances are relative weights, and their total cannot exceed 100.
+- `"energy"`: the amount of FE generated every generation tick (max: 2147483647). The length of a generation tick is set by `generationTickRate` in `config/environmentalgenerators-server.toml`.
+- `"decayChance"` (optional): the percent chance (0–100) that the block decays each generation tick. Defaults to `0`, meaning it never decays.
+- `"becomes"` (optional): the blocks a decayed block can turn into. Each entry has a `"block"` and a `"weight"`. Weights are relative; JEI will display the actual chance in percent.
+- `"onlyFluidSourceCounts"` (optional): if `false`, flowing fluids will also work as input. Defaults to `true`.
 
 If several recipes match a block, recipes listing it in `"blocks"` take priority over tag recipes. Within the same kind, the one with the highest energy is used.
 
@@ -16,7 +17,7 @@ If several recipes match a block, recipes listing it in `"blocks"` take priority
 
 Stone generates 10 FE per generation tick.
 Every generation tick, it has a 5% chance to decay.
-When decayed, it turns into either Cobblestone (62.5% chance) or Gravel (37.5% chance).
+When it decays, it turns into either Cobblestone (62.5% chance) or Gravel (37.5% chance).
 
 ```json
 {
@@ -25,8 +26,8 @@ When decayed, it turns into either Cobblestone (62.5% chance) or Gravel (37.5% c
   "energy": 10,
   "decayChance": 5.0,
   "becomes": [
-    { "block": "minecraft:cobblestone", "chance": 50 },
-    { "block": "minecraft:gravel", "chance": 30 }
+    { "block": "minecraft:cobblestone", "weight": 50 },
+    { "block": "minecraft:gravel", "weight": 30 }
   ]
 }
 ```
@@ -39,6 +40,23 @@ They never decay.
   "type": "environmentalgenerators:generator",
   "tag": "minecraft:logs",
   "energy": 250
+}
+```
+
+Water source blocks generate 20 FE per generation tick.
+Every generation tick, they have a 10% chance to turn into Ice.
+Flowing water counts.
+
+```json
+{
+  "type": "environmentalgenerators:generator",
+  "blocks": ["minecraft:water"],
+  "energy": 20,
+  "decayChance": 10.0,
+  "becomes": [
+    { "block": "minecraft:ice", "weight": 1 }
+  ],
+  "onlyFluidSourceCounts": false
 }
 ```
 
@@ -66,9 +84,9 @@ ServerEvents.recipes(event => {
     .blocks(['minecraft:stone'])
     .decayChance(5)
     .becomes([
-      { "block": "minecraft:cobblestone", "chance": 50 },
-      { "block": "minecraft:gravel", "chance": 30 }
-  ])
+      { "block": "minecraft:cobblestone", "weight": 50 },
+      { "block": "minecraft:gravel", "weight": 30 }
+    ])
 })
 ```
 
@@ -81,4 +99,18 @@ ServerEvents.recipes(event => {
 })
 ```
 
-You can add `.id('path_here')` to change the generated recipe ID
+Water source blocks generate 20 FE per generation tick.
+Every generation tick, they have a 10% chance to turn into Ice.
+Flowing water counts.
+
+```js
+ServerEvents.recipes(event => {
+  event.recipes.environmentalgenerators.generator(20)
+    .blocks(['minecraft:water'])
+    .decayChance(10)
+    .becomes([{ block: 'minecraft:ice', weight: 1 }])
+    .onlyFluidSourceCounts(false)
+})
+```
+
+You can add `.id('path_here')` to change the generated recipe ID.
