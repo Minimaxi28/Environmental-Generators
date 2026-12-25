@@ -252,14 +252,14 @@ public class EnvironmentalGeneratorBE extends BlockEntity implements MenuProvide
         pushPower(level, blockPos, be);
     }
 
-    private static void pushPower(Level level, BlockPos blockPos, EnvironmentalGeneratorBE testBE) {
+    private static void pushPower(Level level, BlockPos blockPos, EnvironmentalGeneratorBE be) {
         for (Direction dir : Direction.values()) {
             IEnergyStorage target = level.getCapability(
                     Capabilities.EnergyStorage.BLOCK, blockPos.relative(dir), dir.getOpposite());
             if (target != null && target.canReceive()) {
-                int offered = testBE.energyStorage.extractEnergy(1000, true);
+                int offered = be.energyStorage.extractEnergy(Integer.MAX_VALUE, true);
                 int accepted = target.receiveEnergy(offered, false);
-                testBE.energyStorage.extractEnergy(accepted, false);
+                be.energyStorage.extractEnergy(accepted, false);
             }
         }
     }
