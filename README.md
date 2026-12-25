@@ -2,7 +2,7 @@
 
 Environmental Generators is a small mod that adds four tiers of generators which produce FE based on the blocks placed around them.
 <br><br><br>
-Everything is data-driven, so you can add your own generator recipes with a datapack.
+Everything is data-driven, so you can add your own generator recipes with a datapack (see the [Wiki](https://github.com/Minimaxi28/Environmental-Generators/wiki/Wiki)).
 
 The mod includes some by default, but it's mainly intended for modpacks, as a starting FE source with custom generator recipes.
 <br><br><br>
@@ -12,7 +12,7 @@ To use a per-world config instead of the global one, copy it to `WORLDNAME/serve
 <br><br><br>
 Environmental Generators has compatibility with :
 - [JEI](https://www.curseforge.com/minecraft/mc-mods/jei)
-- [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs)
+- [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) (see the [Wiki](https://github.com/Minimaxi28/Environmental-Generators/wiki/Wiki))
 
 ## Crafting recipes
 
